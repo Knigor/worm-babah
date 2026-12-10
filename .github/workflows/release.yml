@@ -1,0 +1,30 @@
+name: Release
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      VERSION: 0.0.${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build Factorio ZIP
+        run: |
+          manifest=worm-babah/info.json
+          jq --arg version "$VERSION" '.version = $version' "$manifest" > "$RUNNER_TEMP/info.json"
+          cp "$RUNNER_TEMP/info.json" "$manifest"
+          python3 tools/package.py
+          unzip -tq "dist/worm-babah_${VERSION}.zip"
+
+      - name: Publish ZIP on GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" "dist/worm-babah_${VERSION}.zip" \
+            --target "$GITHUB_SHA" --title "Worm Babah $VERSION" --generate-notes
