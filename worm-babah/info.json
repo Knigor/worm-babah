@@ -1,0 +1,9 @@
+{
+  "name": "worm-babah",
+  "version": "1.0.0",
+  "title": "Worm Babah",
+  "author": "Knigor",
+  "factorio_version": "2.1",
+  "dependencies": ["base >= 2.1.0", "? space-age"],
+  "description": "Replaces the engineer with a crawling worm, animated from the original crawl.gif."
+}
