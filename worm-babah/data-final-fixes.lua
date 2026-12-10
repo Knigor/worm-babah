@@ -12,7 +12,6 @@ local function make_animation(original, mode, directions)
     local original_frame = timing.frame_sequence and timing.frame_sequence[i] or i
     local phase = (original_frame - 1) / count
     if mode == "idle" then
-      -- Breathe with just the first few poses while standing still.
       sequence[i] = 1 + math.floor(2 * (1 - math.cos(2 * math.pi * phase)) + 0.5)
     else
       sequence[i] = 1 + math.floor(phase * poses)
@@ -41,7 +40,6 @@ local function make_animation(original, mode, directions)
     run_mode = timing.run_mode,
     repeat_count = timing.repeat_count,
     scale = sprite_scale,
-    -- Ground contact is at pixel 108. A tile is 32 screen pixels at scale 1.
     shift = {0, (frame_height / 2 - 108) * sprite_scale / 32},
     usage = "player"
   }

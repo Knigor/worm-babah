@@ -1,5 +1,3 @@
-"""Compile the first complete crawl cycle from the supplied GIF."""
-
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -21,7 +19,6 @@ def read_cycle():
             if not bounds or bounds[0] == 0 or bounds[2] == source.width:
                 raise ValueError(f"Source frame {i} is empty or clipped")
             body = rgba.crop(bounds)
-            # One scale for all poses preserves the contraction of the worm.
             size = tuple(round(n / 3) for n in body.size)
             body = body.resize(size, Image.Resampling.LANCZOS)
             cell = Image.new("RGBA", FRAME)
@@ -54,7 +51,6 @@ def main():
     icon.paste(subject, ((144 - subject.width) // 2, (144 - subject.height) // 2))
     icon.save(MOD / "thumbnail.png", optimize=True)
 
-    # Opaque matte keeps transparent GIF disposal differences out of the preview.
     preview = []
     for frame in frames:
         background = Image.new("RGB", FRAME, "#30363b")

@@ -1,5 +1,3 @@
-"""Create a reproducible Factorio release ZIP using the Python standard library."""
-
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
